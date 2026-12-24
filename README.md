@@ -10,7 +10,7 @@ No pide permisos ni usa internet.
 
 ## Descargar
 
-En **Releases**, abre la última versión y descarga `ArcLoader-x.y.z.apk`. Necesita Android 7 o superior.
+[Descargar la última versión](https://github.com/Arias221/app/releases/latest/download/ArcLoader.apk). Necesita Android 7 o superior.
 
 ## Carpetas
 
@@ -29,10 +29,13 @@ Las capturas quedan en la rama `capturas`. Para sacar una versión nueva, cambia
 
 ## Firma
 
-`firma/pruebas.keystore` es una clave de pruebas con contraseña conocida (`android`): sirve para instalar una versión
-encima de otra mientras se prueba. Antes de repartir la app, crea una clave propia y guárdala en los secretos de GitHub
-(`FIRMA_ARCHIVO`, `FIRMA_CLAVE` y `FIRMA_ALIAS`), nunca en el repositorio.
+La clave está en el secreto `FIRMA` del repositorio, nunca en el código. Sin ese secreto la app se compila y se prueba,
+pero no se publica. Si la clave se pierde, las versiones nuevas no se podrán instalar encima de las anteriores.
 
 ## Letra
 
 Chakra Petch, con licencia SIL Open Font License 1.1 (`app/src/main/assets/chakra_petch_OFL.txt`).
+
+## Autoría
+
+Hecha por Arias, alias DEEP. No es un producto oficial de Minecraft. No está aprobada por Mojang ni Microsoft, ni asociada con ellos.

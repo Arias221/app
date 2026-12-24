@@ -132,6 +132,8 @@ def main(app_apk, receptor_apk):
     shell('input keyevent KEYCODE_HOME')
     launch()
     find('detectado')
+    find('Hecha por Arias')
+    find('Alias DEEP')
     capture('2-inicio')
 
     print('3. Elegir un .zip mal empaquetado')
@@ -188,24 +190,33 @@ def main(app_apk, receptor_apk):
     find('Se guardó una página web')
     capture('8-error-y-mundo')
 
-    print('8. Elegir otra app de destino')
-    for _ in range(3):
+    print('8. Compartir un archivo con Arc Loader')
+    push('Compartido.mcpack', pack({'manifest.json': manifest('Llegó por Compartir', 'data')}), '/data/local/tmp')
+    shell('chmod 644 /data/local/tmp/Compartido.mcpack')
+    shell('am start -a android.intent.action.SEND -t application/octet-stream '
+          f'--eu android.intent.extra.STREAM file:///data/local/tmp/Compartido.mcpack -p {APP}')
+    find('Llegó por Compartir')
+    find('Paquete de comportamiento')
+
+    print('9. Elegir otra app de destino')
+    for _ in range(5):
         shell('input swipe 500 1500 500 300 200')
     tap('Usar otra versión')
     find('A qué app se envían')
     capture('9-destino')
     shell('input keyevent KEYCODE_BACK')
 
-    print('9. Letra grande y pantalla horizontal')
+    print('10. Letra grande y pantalla horizontal')
     shell('settings put system font_scale 1.5')
     shell(f'am force-stop {APP}')
     launch()
     capture('10-letra-grande')
     shell('settings put system font_scale 1.0')
-    shell('settings put system user_rotation 1')
-    time.sleep(3)
+    shell('wm user-rotation lock 1')
+    time.sleep(4)
     capture('11-horizontal')
-    shell('settings put system user_rotation 0')
+    find('Elegir archivo')
+    shell('wm user-rotation lock 0')
 
     crashes = shell('logcat -d -b crash', check=False)
     assert APP not in crashes, crashes

@@ -106,6 +106,12 @@
                 style="@style/BotonTexto"
                 android:layout_marginTop="12dp"
                 android:text="@string/cambiar_destino" />
+
+            <TextView
+                style="@style/Texto"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:text="@string/credito" />
         </LinearLayout>
     </ScrollView>
 

@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       version: ${{ steps.version.outputs.version }}
+      firma: ${{ steps.compilar.outputs.firma }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -27,16 +28,38 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v5
       - name: Pruebas y compilación
-        run: ./gradlew --stacktrace :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :receptor:assembleDebug
+        id: compilar
+        env:
+          FIRMA: ${{ secrets.FIRMA }}
+        run: |
+          # El secreto tiene la forma arc1.contraseña.archivo (el archivo va en base64).
+          IFS=. read -r formato clave datos <<< "$(printf %s "$FIRMA" | tr -d '[:space:]')"
+          unset FIRMA
+          if [ -z "$formato" ]; then
+            echo "firma=pruebas" >> "$GITHUB_OUTPUT"
+            echo "::warning::Falta el secreto FIRMA: el APK se compila y se prueba, pero no se publica."
+          else
+            [ -z "$clave" ] || echo "::add-mask::$clave"
+            export FIRMA_ARCHIVO="$RUNNER_TEMP/arc.p12" FIRMA_CLAVE="$clave"
+            trap 'rm -f "$FIRMA_ARCHIVO"' EXIT
+            if [ "$formato" != arc1 ] || ! printf %s "$datos" | base64 -d > "$FIRMA_ARCHIVO" 2>/dev/null \
+                || ! keytool -list -keystore "$FIRMA_ARCHIVO" -storepass:env FIRMA_CLAVE -alias arc >/dev/null 2>&1; then
+              echo "::error::El secreto FIRMA está incompleto. Cópialo entero y guárdalo otra vez."
+              exit 1
+            fi
+            echo "firma=propia" >> "$GITHUB_OUTPUT"
+          fi
+          ./gradlew --stacktrace :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease :receptor:assembleDebug
       - name: Preparar el APK
         id: version
         run: |
           version=$(sed -n "s/.*versionName '\(.*\)'.*/\1/p" app/build.gradle)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           mkdir -p salida
-          cp app/build/outputs/apk/release/app-release.apk "salida/ArcLoader-$version.apk"
+          cp app/build/outputs/apk/release/app-release.apk salida/ArcLoader.apk
           cp receptor/build/outputs/apk/debug/receptor-debug.apk salida/receptor.apk
-          ls -l salida
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          { sha256sum salida/ArcLoader.apk; "$apksigner" verify --print-certs salida/ArcLoader.apk; } | tee salida/firma.txt
       - uses: actions/upload-artifact@v6
         with:
           name: apk
@@ -66,12 +89,12 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          script: bash -o pipefail -c "mkdir -p capturas; python3 -u pruebas/emulador.py salida/ArcLoader-${{ needs.compilar.outputs.version }}.apk salida/receptor.apk 2>&1 | tee capturas/registro.txt"
+          script: bash -o pipefail -c "mkdir -p capturas; python3 -u pruebas/emulador.py salida/ArcLoader.apk salida/receptor.apk 2>&1 | tee capturas/registro.txt"
       - name: Guardar las capturas en la rama "capturas"
         if: always()
         run: |
           mkdir -p capturas && cd capturas
-          cp ../salida/ArcLoader-*.apk .
+          cp ../salida/firma.txt .
           git init -q -b capturas
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -82,6 +105,7 @@ jobs:
   publicar:
     name: Publicar la descarga
     needs: [compilar, probar]
+    if: needs.compilar.outputs.firma == 'propia'
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -94,7 +118,14 @@ jobs:
           path: salida
       - name: Crear o actualizar la versión
         run: |
-          gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --prerelease \
-            --target "$GITHUB_SHA" --title "Arc Loader $VERSION" \
-            --notes "Descarga ArcLoader-$VERSION.apk y ábrelo en el teléfono (Android 7 o superior)."
-          gh release upload "v$VERSION" "salida/ArcLoader-$VERSION.apk" --clobber
+          cat > notas.md <<'FIN'
+          Descarga **ArcLoader.apk** y ábrelo en el teléfono. Necesita Android 7 o superior y Minecraft instalado.
+
+          Si ya tenías la versión 0.1.0 de pruebas, desinstálala antes.
+
+          Hecha por Arias, alias DEEP. No es un producto oficial de Minecraft. No está aprobada por Mojang ni Microsoft, ni asociada con ellos.
+          FIN
+          gh release view "v$VERSION" >/dev/null 2>&1 || gh release create "v$VERSION" --latest \
+            --target "$GITHUB_SHA" --title "Arc Loader $VERSION" --notes-file notas.md
+          # El nombre no lleva versión para que el enlace de descarga sea siempre el mismo.
+          gh release upload "v$VERSION" salida/ArcLoader.apk --clobber

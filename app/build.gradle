@@ -2,7 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
-// Clave propia: se toma de los secretos de GitHub si existen. Si no, se usa la de pruebas.
+// Clave propia: la prepara la compilación de GitHub a partir del secreto FIRMA.
+// Sin ella, el APK se firma con la clave de depuración y no se publica.
 def ownKey = System.getenv('FIRMA_ARCHIVO')
 
 android {
@@ -14,21 +15,24 @@ android {
         minSdk 24
         targetSdk 35
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
-        versionName '0.1.0'
+        versionName '1.0.0'
     }
 
     signingConfigs {
-        publica {
-            storeFile file(ownKey ?: '../firma/pruebas.keystore')
-            storePassword System.getenv('FIRMA_CLAVE') ?: 'android'
-            keyAlias System.getenv('FIRMA_ALIAS') ?: 'pruebas'
-            keyPassword System.getenv('FIRMA_CLAVE') ?: 'android'
+        if (ownKey) {
+            propia {
+                storeFile file(ownKey)
+                storeType 'PKCS12'
+                storePassword System.getenv('FIRMA_CLAVE')
+                keyAlias 'arc'
+                keyPassword System.getenv('FIRMA_CLAVE')
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.publica
+            signingConfig ownKey ? signingConfigs.propia : signingConfigs.debug
             minifyEnabled false
         }
     }
