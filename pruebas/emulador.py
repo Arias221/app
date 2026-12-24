@@ -95,7 +95,15 @@ def manifest(name, kind, version=(1, 2, 0)):
 def push(name, data, folder='/sdcard/Download'):
     with open('/tmp/arc.bin', 'wb') as out:
         out.write(data)
-    adb('push', '/tmp/arc.bin', f'{folder}/{name}')
+    # Recién encendido, el emulador tarda un poco en permitir escribir en Descargas.
+    for attempt in range(30):
+        try:
+            adb('push', '/tmp/arc.bin', f'{folder}/{name}')
+            return
+        except RuntimeError:
+            if attempt == 29:
+                raise
+            time.sleep(3)
 
 
 def main(app_apk, receptor_apk):
