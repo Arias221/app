@@ -1,0 +1,5 @@
+c98f7dc2aa14dd0adb84e47a9d407f2d913a01eb71131f0a01e8883dcf5565b0  salida/ArcLoader.apk
+V2 Signer: certificate DN: O=Arcoloria, CN=Arias (DEEP)
+V2 Signer: certificate SHA-256 digest: f68c1fd309a67436ac1dbbef3d4b56eba3172b8fc89e644e68117ed5856a0405
+V2 Signer: certificate SHA-1 digest: 92348e5ac2b4b910a40d65de9809fa3acfd1b121
+V2 Signer: certificate MD5 digest: 2c36cbea6af8f7b7d16ef9a6a9aca820

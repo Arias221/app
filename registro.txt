@@ -1,0 +1,24 @@
+1. Sin Minecraft instalado
+captura 1-sin-minecraft
+2. Con Minecraft (receptor de prueba)
+captura 2-inicio
+3. Elegir un .zip mal empaquetado
+captura 3-selector
+captura 4-listo
+4. Instalar
+captura 5-recibido
+['RECIBIDO Espadas_de_amatista_v1_2.mcaddon BP/manifest.json;BP/scripts/main.js;RP/manifest.json;']
+5. Android cierra Arc Loader mientras se juega
+proceso antes: 3189 después: cerrado
+captura 6-enviado
+6. Otro archivo y volver a instalar
+captura 7-dos-archivos
+7. Abrir desde otra app: una web guardada como .mcaddon y un mundo
+captura 8-error-y-mundo
+8. Compartir un archivo con Arc Loader
+9. Elegir otra app de destino
+captura 9-destino
+10. Letra grande y pantalla horizontal
+captura 10-letra-grande
+captura 11-horizontal
+TODO BIEN
