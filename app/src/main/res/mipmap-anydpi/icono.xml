@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 7: sin iconos adaptables, se usa el mismo dibujo sobre un círculo. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:bottom="6dp" android:left="6dp" android:right="6dp" android:top="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/fondo" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/icono_frente" />
+</layer-list>

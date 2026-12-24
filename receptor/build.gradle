@@ -1,0 +1,24 @@
+// App de prueba: ocupa el lugar de Minecraft en el emulador y comprueba lo que recibe.
+// No se publica ni se instala en ningún teléfono.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.arcoloria.receptor'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.mojang.prueba'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+        encoding 'UTF-8'
+    }
+}

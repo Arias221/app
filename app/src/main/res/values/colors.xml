@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#181029</color>
+    <color name="superficie">#241A3D</color>
+    <color name="roca">#33264F</color>
+    <color name="veta_oscura">#5B4593</color>
+    <color name="veta_clara">#8468C4</color>
+    <color name="amatista">#B794FF</color>
+    <color name="amatista_luz">#E6D8FF</color>
+    <color name="sobre_amatista">#1B0F33</color>
+    <color name="texto">#F6F1FF</color>
+    <color name="texto_suave">#CDBFEA</color>
+    <color name="bien">#8FE8C5</color>
+    <color name="aviso">#FFD08A</color>
+    <color name="error">#FFB3AB</color>
+</resources>

@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Clave propia: se toma de los secretos de GitHub si existen. Si no, se usa la de pruebas.
+def ownKey = System.getenv('FIRMA_ARCHIVO')
+
+android {
+    namespace 'com.arcoloria.arcloader'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.arcoloria.arcloader'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '0.1.0'
+    }
+
+    signingConfigs {
+        publica {
+            storeFile file(ownKey ?: '../firma/pruebas.keystore')
+            storePassword System.getenv('FIRMA_CLAVE') ?: 'android'
+            keyAlias System.getenv('FIRMA_ALIAS') ?: 'pruebas'
+            keyPassword System.getenv('FIRMA_CLAVE') ?: 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.publica
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+        encoding 'UTF-8'
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    // El mismo lector de JSON que trae Android, para probar fuera del teléfono.
+    testImplementation 'com.vaadin.external.google:android-json:0.0.20131108.vaadin1'
+}

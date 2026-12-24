@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arc Loader</string>
+    <string name="instalar_con">Instalar con Arc Loader</string>
+
+    <string name="estado_listo">%1$s detectado</string>
+    <string name="estado_listo_version">%1$s %2$s detectado</string>
+    <string name="estado_falta">Minecraft no está instalado</string>
+    <string name="estado_preparando">Preparando el archivo</string>
+    <string name="estado_preparando_varios">Preparando %1$d archivos</string>
+
+    <string name="vacio_titulo">Elige un addon y Arc Loader se lo pasa a Minecraft</string>
+    <string name="vacio_detalle">Sirve con addons, texturas, skins, mundos y plantillas, aunque el archivo se haya guardado como .zip.</string>
+    <string name="vacio_compartir">También puedes tocar Compartir en cualquier archivo y elegir Arc Loader.</string>
+
+    <string name="elegir">Elegir archivo</string>
+    <string name="elegir_otro">Elegir otro archivo</string>
+    <string name="abrir">Abrir Minecraft</string>
+    <string name="tienda">Ver en Google Play</string>
+    <string name="cambiar_destino">Usar otra versión de Minecraft</string>
+    <string name="cambiar_titulo">¿A qué app se envían los archivos?</string>
+
+    <string name="instalar">Instalar en Minecraft</string>
+    <string name="instalar_otra_vez">Instalar otra vez</string>
+    <string name="guardar_copia">Guardar copia</string>
+    <string name="quitar">Quitar</string>
+    <string name="quitar_descripcion">Quitar %1$s</string>
+
+    <string name="enviado">Enviado a Minecraft</string>
+    <string name="enviado_ayuda">Si no aparece, deja Minecraft abierto en el menú principal, vuelve aquí e instálalo otra vez.</string>
+
+    <string name="tipo_addon">Addon con comportamiento y texturas</string>
+    <string name="tipo_comportamiento">Paquete de comportamiento</string>
+    <string name="tipo_texturas">Paquete de texturas</string>
+    <string name="tipo_skins">Paquete de skins</string>
+    <string name="tipo_paquete">Paquete de Minecraft</string>
+    <string name="tipo_varios">Addon con %1$d paquetes</string>
+    <string name="tipo_mundo">Mundo</string>
+    <string name="tipo_plantilla">Plantilla de mundo</string>
+    <string name="detalle_version">Versión %1$s, %2$s</string>
+
+    <string name="error_vacio">El archivo está vacío. Descárgalo otra vez.</string>
+    <string name="error_rar">Es un archivo RAR y Minecraft no lo abre. Descomprímelo y elige el .mcpack o .mcaddon que trae dentro.</string>
+    <string name="error_7z">Es un archivo 7z y Minecraft no lo abre. Descomprímelo y elige el .mcpack o .mcaddon que trae dentro.</string>
+    <string name="error_web">Se guardó una página web en lugar del addon. Vuelve a la página y pulsa el botón de descarga final.</string>
+    <string name="error_no_zip">Este archivo no es un paquete de Minecraft.</string>
+    <string name="error_danado">El archivo está dañado o la descarga quedó a medias. Descárgalo otra vez.</string>
+    <string name="error_java">Es para Minecraft Java y no funciona en Bedrock. Busca la versión para Bedrock.</string>
+    <string name="error_sin_paquete">Dentro no hay ningún addon, textura, skin ni mundo de Minecraft.</string>
+    <string name="error_espacio">No hay espacio suficiente en el teléfono. Libera algo y elígelo de nuevo.</string>
+    <string name="error_leer">No se pudo leer el archivo. Elígelo con el botón de abajo en lugar de abrirlo desde la otra app.</string>
+
+    <string name="rechazado_titulo">%1$s no aceptó el archivo</string>
+    <string name="rechazado_detalle">Puedes guardar una copia corregida y abrirla desde tus archivos, o elegir otra versión de Minecraft.</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="copia_guardada">Copia guardada</string>
+    <string name="copia_error">No se pudo guardar la copia. Prueba en otra carpeta.</string>
+    <string name="sin_selector">Este teléfono no tiene un explorador de archivos. Abre el addon desde otra app con Compartir.</string>
+    <string name="no_abre">No se pudo abrir Minecraft</string>
+</resources>
