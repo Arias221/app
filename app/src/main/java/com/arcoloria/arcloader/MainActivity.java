@@ -136,6 +136,12 @@ public final class MainActivity extends Activity implements PackStore.Listener {
     protected void onStart() {
         super.onStart();
         store.setListener(this);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Se busca cada vez: Minecraft pudo instalarse o actualizarse mientras tanto.
         target = minecraft.target();
         render();
     }
