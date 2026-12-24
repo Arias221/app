@@ -54,6 +54,7 @@ public final class MainActivity extends Activity implements PackStore.Listener {
     /** Lo que muestra la lista ahora; evita rehacerla en cada avance de la barra. */
     private String shownList = "";
     private boolean mainInList;
+    private String newestShown;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -361,6 +362,9 @@ public final class MainActivity extends Activity implements PackStore.Listener {
         for (PackItem item : store.items) key.append('|').append(item.id).append(item.sent);
         if (key.toString().equals(shownList)) return mainInList;
         shownList = key.toString();
+        String newest = store.items.isEmpty() ? null : store.items.get(0).id;
+        if (newest != null && !newest.equals(newestShown)) scroll.smoothScrollTo(0, 0);
+        newestShown = newest;
 
         list.removeAllViews();
         boolean mainUsed = false;

@@ -18,6 +18,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -80,7 +81,7 @@ final class PackStore {
         worker.execute(() -> {
             File[] folders = root.listFiles();
             if (folders == null) folders = new File[0];
-            Arrays.sort(folders);
+            Arrays.sort(folders, Collections.reverseOrder());
             List<PackItem> found = new ArrayList<>();
             for (File folder : folders) {
                 PackItem item = restore ? reload(folder) : null;
@@ -93,7 +94,7 @@ final class PackStore {
             }
             if (restore) {
                 main.post(() -> {
-                    items.addAll(0, found);
+                    items.addAll(found);
                     pending--;
                     changed();
                 });
@@ -111,7 +112,8 @@ final class PackStore {
                 report(0);
                 List<PackItem> ready = prepare(uri);
                 main.post(() -> {
-                    items.addAll(ready);
+                    // Lo más reciente va arriba, a la vista.
+                    items.addAll(0, ready);
                     pending--;
                     changed();
                 });

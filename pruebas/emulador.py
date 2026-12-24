@@ -155,11 +155,15 @@ def main(app_apk, receptor_apk):
     assert 'espadas-main' not in got[0] and 'ERROR' not in got[0], got
 
     print('5. Android cierra Arc Loader mientras se juega')
-    before = shell(f'pidof {APP}', check=False).strip()
-    shell(f'am kill {APP}')
-    time.sleep(1)
+    before = shell(f'pidof {APP}').strip()
+    adb('root')
+    time.sleep(3)
+    adb('wait-for-device')
+    shell(f'kill -9 {before}')
+    time.sleep(2)
     after = shell(f'pidof {APP}', check=False).strip()
     print('proceso antes:', before, 'después:', after or 'cerrado')
+    assert after != before
     launch()
     find('Enviado a Minecraft')
     capture('6-enviado')
@@ -169,6 +173,7 @@ def main(app_apk, receptor_apk):
     tap('Biomas suaves')
     find('Paquete de texturas')
     capture('7-dos-archivos')
+    shell('input swipe 500 1500 500 500 300')
     tap('Instalar otra vez')
     time.sleep(2)
     got = received(clear=True)
@@ -179,7 +184,6 @@ def main(app_apk, receptor_apk):
         shell(f'am start -a android.intent.action.VIEW -t application/octet-stream '
               f'-d file:///data/local/tmp/{name} -n {APP}/.MainActivity')
         time.sleep(3)
-    shell('input swipe 500 1500 500 300 300')
     find('Isla del cielo')
     find('Se guardó una página web')
     capture('8-error-y-mundo')
