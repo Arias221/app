@@ -68,8 +68,13 @@ def tap(text, wait=20):
 
 
 def launch():
-    shell(f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity')
-    time.sleep(2)
+    # Si el emulador va lento, la pantalla de inicio puede ponerse delante: se vuelve a abrir.
+    for _ in range(5):
+        shell(f'am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity')
+        time.sleep(3)
+        if any(node.get('package') == APP for node in screen().iter('node')):
+            return
+    raise AssertionError('Arc Loader no queda al frente')
 
 
 def received(clear=False):
@@ -130,6 +135,7 @@ def main(app_apk, receptor_apk):
     print('2. Con Minecraft (receptor de prueba)')
     adb('install', '-r', receptor_apk)
     shell('input keyevent KEYCODE_HOME')
+    time.sleep(3)
     launch()
     find('detectado')
     find('Hecha por Arias')
